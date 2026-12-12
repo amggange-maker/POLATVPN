@@ -80,7 +80,7 @@ fun MainDrawerContent(drawerState: DrawerState, onNavigate: (MainDestination) ->
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(180.dp)
+                    .height(220.dp)
             ) {
                 Column(
                     modifier = Modifier
@@ -90,9 +90,9 @@ fun MainDrawerContent(drawerState: DrawerState, onNavigate: (MainDestination) ->
                     verticalArrangement = Arrangement.Center
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.redping_logo),
+                        painter = painterResource(R.drawable.redping_foreground),
                         contentDescription = null,
-                        modifier = Modifier.size(120.dp)
+                        modifier = Modifier.size(150.dp)
                     )
                     Text(
                         text = stringResource(R.string.app_name),
