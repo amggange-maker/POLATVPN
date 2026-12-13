@@ -1,4 +1,4 @@
-name: REDPING Build
+name: POLAT Build
 on:
   workflow_dispatch:
 jobs:
@@ -50,9 +50,14 @@ jobs:
 
       - name: Change package id
         run: |
-          sed -i -E 's/(applicationId[[:space:]]*=?[[:space:]]*")com\.v2ray\.ang(")/\1com.redping.client\2/' V2rayNG/app/build.gradle.kts
+          sed -i -E 's/(applicationId[[:space:]]*=?[[:space:]]*")com\.v2ray\.ang(")/\1com.polat.vpn\2/' V2rayNG/app/build.gradle.kts
           grep -n 'applicationId' V2rayNG/app/build.gradle.kts
-          grep -q 'com.redping.client' V2rayNG/app/build.gradle.kts
+          grep -q 'com.polat.vpn' V2rayNG/app/build.gradle.kts
+
+      - name: Change app name
+        run: |
+          find V2rayNG/app/src/main/res -name strings.xml -exec sed -i -E 's#(<string name="app_name"[^>]*>)[^<]*(</string>)#\1POLATVPN\2#' {} +
+          grep -rn 'name="app_name"' V2rayNG/app/src/main/res
 
       - name: Build APK
         working-directory: V2rayNG
@@ -61,5 +66,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: REDPING-APK
+          name: POLAT-APK
           path: V2rayNG/app/build/outputs/apk/**/*.apk
